@@ -39,7 +39,8 @@ const AuthForm = () => {
         setError(null);
         setMessage(null);
 
-        const url = isLogin ? 'http://localhost:3000/login' : 'http://localhost:3000/register';
+        const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+        const url = isLogin ? `${apiUrl}/login` : `${apiUrl}/register`;
 
         try {
             const response = await axios.post(url, formData);
